@@ -18,8 +18,14 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                echo 'Running Selenium tests'
-                bat 'mvn -B clean test'
+                echo 'Running QualitySphere UI and Database tests'
+
+                withCredentials([
+                    string(credentialsId: 'mysql-password',
+                           variable: 'MYSQL_PASSWORD')
+                ]) {
+                    bat 'mvn -B clean test'
+                }
             }
         }
 
